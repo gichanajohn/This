@@ -16,6 +16,7 @@ jobs:
         run: |
           unzip -q -o ./*.zip -d src
           cd "$(dirname "$(find src -name 'settings.gradle*' | head -1)")"
+                    printf '\nandroid.useAndroidX=true\n' >> gradle.properties
           if [ -f gradle/wrapper/gradle-wrapper.jar ]; then
             bash gradlew assembleDebug
           else
